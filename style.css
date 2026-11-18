@@ -444,3 +444,36 @@ footer { border-top: 1px solid var(--line); padding-block: 19px 35px; display: f
 html[dir="ltr"] .metric b { text-align: left; }
 html[dir="ltr"] main th, html[dir="ltr"] main td { text-align: left; }
 html[dir="rtl"] input[type="number"] { text-align: right; }
+
+.client-quote .quote-services {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 1px solid var(--quote-line);
+  border-top: 3px solid #00acba;
+  background: #ffffffec;
+  font-size: 10.5pt;
+  print-color-adjust: exact;
+}
+.quote-services caption {
+  text-align: start;
+  font-size: 13pt;
+  font-weight: 750;
+  padding-bottom: 7px;
+  break-after: avoid;
+}
+.client-quote .quote-services :is(th, td) {
+  border-top: 1px solid #dce1da;
+  padding: 8px 12px;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.quote-services th:first-child { width: 34%; }
+.quote-services thead th { background: var(--quote-paper); }
+.quote-services tbody th { background: transparent; font-weight: 700; }
+.quote-services tr { break-inside: avoid; }
+@media print {
+  .client-quote .quote-services thead { display: table-header-group; }
+  .client-quote .quote-services :is(th, td) { padding: 5px 8px; }
+}

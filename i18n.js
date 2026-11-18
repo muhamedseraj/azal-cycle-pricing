@@ -1,4 +1,6 @@
 const englishLabels = {
+  "بنود إضافية ضمن السعر": "Additional included services",
+  "اسم الخدمة | تفاصيلها (بند لكل سطر)": "Service name | details (one service per line)",
   "أزل — حاسبة الدورة التجارية": "Azal — Cycle Pricing Calculator",
   "أقسام الحاسبة": "Calculator navigation",
   "ملخص التسعير": "Pricing overview",

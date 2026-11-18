@@ -114,7 +114,7 @@ const optionalQuoteSections = [
   ['timeline', 'Delivery Timeline'],
   ['notes', 'Special Notes']
 ];
-const quoteFields = ['name', 'goal', 'scope', ...optionalQuoteSections.map(([key]) => key)];
+const quoteFields = ['name', 'goal', 'scope', 'extra-services', ...optionalQuoteSections.map(([key]) => key)];
 let quoteDraft;
 
 function readQuoteFields() {
@@ -139,19 +139,44 @@ function refreshQuotePreview() {
   $('quote-preview').innerHTML = clientQuote(quoteInputs(inputs), calc(inputs).offer);
 }
 
+function clientServices(inputs) {
+  const count = (value, singular, plural = singular + 's') =>
+    quoteNumber.format(value) + ' ' + (value === 1 ? singular : plural);
+  const reelCount = count(inputs.reels, 'reel');
+  const standard = [
+    [inputs.strategy > 0, 'Strategy & Analysis', 'Analysis of the brand, audience and existing content to guide the content strategy.'],
+    [inputs.ideas > 0, 'Creative Concepts', 'Development of content ideas and creative angles in line with the agreed objective.'],
+    [inputs.reels > 0 && inputs.scriptPer > 0, 'Scriptwriting', 'Original scripts for ' + reelCount + '.'],
+    [inputs.shoots > 0, 'Filming', 'Production of the agreed content across ' + count(inputs.shoots, 'filming session') + '.'],
+    [inputs.reels > 0 && inputs.editPer > 0, 'Video Editing', 'Editing and preparation of ' + reelCount + ' for delivery.'],
+    [inputs.designs > 0, 'Graphic Design', 'Design and delivery of ' + count(inputs.designs, 'design') + ' in the agreed formats.'],
+    [inputs.management > 0, 'Project Coordination & Reporting', 'Project coordination, progress updates and reporting.'],
+    [inputs.revisions > 0, 'Revisions', 'Revisions to the agreed deliverables based on client feedback.'],
+    [inputs.models > 0, 'On-Camera Talent', 'On-camera talent for the agreed production scope.'],
+    [inputs.travel > 0, 'Production Transport', 'Transport required for the agreed filming sessions.'],
+    [inputs.location > 0, 'Filming Location', 'Location rental for the agreed shoot.'],
+    [inputs.equipment > 0, 'Equipment Rental & Supplies', 'Production equipment rentals and purchases required for the agreed scope.'],
+    [inputs.outsourcing > 0, 'External Services', 'External production services agreed for this project.']
+  ];
+  const additional = (inputs['extra-services'] ?? '').split(/\r?\n/).flatMap(line => {
+    const [title, ...description] = line.split('|');
+    return title.trim() ? [[title.trim(), description.join('|').trim() || 'Included in this quotation.']] : [];
+  });
+  if (inputs.other > 0 && additional.length === 0) {
+    additional.push(['Other Agreed Production Items', 'Additional items as described in the scope of work.']);
+  }
+  return standard.filter(([included]) => included)
+    .map(([, service, detail]) => [service, detail])
+    .concat(additional);
+}
+
 function clientQuote(inputs, offer) {
   const deliverables = [
     ['Reels', inputs.reels],
     ['Designs', inputs.designs],
     [inputs.shoots === 1 ? 'Filming Session' : 'Filming Sessions', inputs.shoots]
   ].filter(([, count]) => count > 0);
-  const inclusions = [
-    ['On-Camera Talent', inputs.models],
-    ['Production Transport', inputs.travel],
-    ['Filming Location', inputs.location],
-    ['Production Rentals & Supplies', inputs.equipment],
-    ['Agreed External Services', inputs.outsourcing]
-  ].filter(([, amount]) => amount > 0);
+  const services = clientServices(inputs);
   const duration = inputs.months > 0 ? quoteNumber.format(inputs.months) + (inputs.months === 1 ? ' month' : ' months') : '';
   const scope = inputs.scope.trim();
   const goal = inputs.goal.trim();
@@ -177,13 +202,20 @@ function clientQuote(inputs, offer) {
       <dl class="quote-deliverables">${deliverables.map(([label, count]) =>
         `<div><dt>${label}</dt><dd>${quoteNumber.format(count)}</dd></div>`).join('')}</dl>
     </section>` : ''}
+    ${services.length ? `<section class="quote-section quote-service-section">
+      <table class="quote-services">
+        <caption>Included Services</caption>
+        <thead><tr><th scope="col">Service</th><th scope="col">What you receive</th></tr></thead>
+        <tbody>${services.map(([service, detail]) =>
+          `<tr><th scope="row" dir="auto">${esc(service)}</th><td dir="auto">${esc(detail)}</td></tr>`
+        ).join('')}</tbody>
+      </table>
+    </section>` : ''}
     <section class="quote-total">
       <div class="quote-total-head">
         <h2>Total Quoted Price</h2>
         <p class="quote-amount"><bdi>${Number.isFinite(offer) ? quoteCurrency.format(offer) : 'Unavailable'}</bdi></p>
       </div>
-      ${inclusions.length ? `<div class="quote-inclusions"><h3>Price Includes</h3><ul>${inclusions.map(([label]) =>
-        `<li>${label}</li>`).join('')}</ul></div>` : ''}
     </section>
     ${sections.length ? `<div class="quote-extra">${sections.join('')}</div>` : ''}`;
 }
