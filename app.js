@@ -231,7 +231,7 @@ function managementReport(inputs, pricing, name, notes) {
 
   const metrics = [
     [tr('التكلفة الكاملة'), money(pricing.total)],
-    ['الربح عند سعر العرض', money(pricing.profit)],
+    [tr('الربح عند سعر العرض', 'Profit at quoted price'), money(pricing.profit)],
     [tr('الهامش الفعلي'), actualMargin],
     [tr('الهامش المستهدف'), percent(inputs.margin)]
   ];
@@ -265,7 +265,7 @@ function managementReport(inputs, pricing, name, notes) {
     </section>`;
 
   const hourLabels = {
-    strategy: 'الاستراتيجية والتحليل', ideas: tr('الأفكار والزوايا'), scripts: tr('كتابة السكربتات'),
+    strategy: tr('الاستراتيجية والتحليل', 'Strategy & Analysis'), ideas: tr('الأفكار والزوايا'), scripts: tr('كتابة السكربتات'),
     filming: tr('التصوير'), editing: tr('المونتاج'), design: tr('التصميم'),
     management: tr('إدارة العميل والتقارير'), revisions: tr('التعديلات'), extra: tr('ساعات إضافية')
   };
@@ -276,7 +276,7 @@ function managementReport(inputs, pricing, name, notes) {
       [tr('التكاليف المباشرة'), money(pricing.direct)],
       [tr('التكلفة الكاملة'), money(pricing.total), true],
       [tr('السعر المقترح'), money(pricing.price)],
-      ['الربح عند سعر العرض', money(pricing.profit), true],
+      [tr('الربح عند سعر العرض', 'Profit at quoted price'), money(pricing.profit), true],
       [tr('الهامش المستهدف'), percent(inputs.margin)],
       [tr('الهامش الفعلي'), percent(pricing.margin)]
     ]) +

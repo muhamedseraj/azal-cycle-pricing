@@ -1,11 +1,13 @@
 # AZAL Cycle Pricing Calculator
 
+![AZAL Cycle Pricing Calculator](preview.png)
+
 حاسبة تفاعلية لتسعير دورات إنتاج المحتوى، تساعدك على حساب
 التكاليف وسعر العرض وهامش الربح ومراجعة سعة الفريق.
 
 ## جرّب الأداة
 
-https://azal-cycle-pricing.goodcove18.chatgpt.site
+https://azal-cycle-pricing.muhamedserajj.chatgpt.site
 
 ## المميزات
 
@@ -49,3 +51,8 @@ https://azal-cycle-pricing.goodcove18.chatgpt.site
 يمكنك فتح Issue للإبلاغ عن مشكلة أو اقتراح تحسين.
 
 Created by Muhamed Seraj.
+
+## الترخيص
+
+الكود متاح بموجب [رخصة MIT](LICENSE).
+الخط المرفق يخضع لترخيصه الموجود داخل مجلد `fonts`.
