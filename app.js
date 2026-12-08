@@ -362,10 +362,19 @@ window.addEventListener('afterprint', () => {
 });
 
 const themeToggle = $('theme-toggle');
+const themeLabel = Array.from(themeToggle.childNodes).find(node => node.nodeType === 3 && node.textContent.trim());
+
+function updateThemeLabel() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const label = dark ? tr('الوضع النهاري', 'Light mode') : tr('الوضع الليلي', 'Dark mode');
+  if (themeLabel) themeLabel.textContent = ' ' + label;
+  themeToggle.setAttribute('aria-label', label);
+}
 
 function setDarkTheme(enabled) {
   document.documentElement.dataset.theme = enabled ? 'dark' : 'light';
   themeToggle.setAttribute('aria-pressed', String(enabled));
+  updateThemeLabel();
 }
 
 setDarkTheme(read('azal-theme-v1', 'light') === 'dark');
@@ -384,6 +393,7 @@ function applyLanguage() {
   languageToggle.textContent = english ? 'العربية' : 'English';
   languageToggle.lang = english ? 'ar' : 'en';
   for (const update of interfaceTranslations) update();
+  updateThemeLabel();
 }
 
 applyLanguage();
